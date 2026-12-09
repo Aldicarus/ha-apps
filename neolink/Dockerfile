@@ -5,7 +5,7 @@ FROM ${BUILD_FROM}
 # Neolink, built from the Aldicarus/neolink fork by .github/workflows/neolink-binary.yaml
 # on the same Debian release, so the GStreamer libraries match
 ARG NEOLINK_VERSION=0.6.3-viu.1
-ARG NEOLINK_SHA256_AARCH64=PENDENT
+ARG NEOLINK_SHA256_AARCH64=8b50e92b05f6a724ee85b8a44744fae0b932042d09b0e942359dbd3f4ab67e94
 
 # hadolint ignore=DL3008
 RUN \
