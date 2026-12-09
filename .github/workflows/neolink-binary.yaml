@@ -1,0 +1,65 @@
+# Builds the Neolink binary that the Neolink app downloads, from the Aldicarus/neolink
+# fork (upstream 0.6.3-rc.2 plus the RTSP fixes), natively on an arm64 runner and in the
+# same Debian release as the app's base image, so the GStreamer libraries match.
+#
+# Push a tag named neolink-<version> (for example neolink-0.6.3-viu.1); the fork must
+# have the tag v<version>. The release gets the binary and its SHA-256, which goes into
+# neolink/Dockerfile.
+name: Neolink binary
+
+on:
+  push:
+    tags:
+      - "neolink-*"
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04-arm
+    container: debian:trixie
+    steps:
+      - name: Build dependencies
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends \
+            ca-certificates curl git build-essential pkg-config libssl-dev \
+            libglib2.0-dev libgstreamer1.0-dev libgstreamer-plugins-base1.0-dev \
+            libgstreamer-plugins-bad1.0-dev libgstrtspserver-1.0-dev
+          curl -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal
+      - name: Build Neolink
+        run: |
+          VERSION="${GITHUB_REF_NAME#neolink-}"
+          git clone --depth 1 --branch "v${VERSION}" https://github.com/Aldicarus/neolink.git src
+          cd src
+          . "$HOME/.cargo/env"
+          # Without pushnoti: Google's push notifications are gone and it needs protoc
+          cargo build --release --no-default-features --features gstreamer
+          ./target/release/neolink --version
+          cd ..
+          NAME="neolink-${VERSION}-trixie-aarch64.tar.gz"
+          tar -czf "${NAME}" -C src/target/release neolink
+          sha256sum "${NAME}" > "${NAME}.sha256"
+          cat "${NAME}.sha256"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: neolink
+          path: neolink-*.tar.gz*
+
+  release:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: neolink
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          VERSION="${GITHUB_REF_NAME#neolink-}"
+          gh release create "${GITHUB_REF_NAME}" neolink-*.tar.gz* \
+            --repo "${GITHUB_REPOSITORY}" \
+            --title "Neolink ${VERSION} (binary for the app)" \
+            --notes "Built from https://github.com/Aldicarus/neolink/tree/v${VERSION} on Debian trixie, arm64. SHA-256: $(cut -d' ' -f1 neolink-*.sha256)"

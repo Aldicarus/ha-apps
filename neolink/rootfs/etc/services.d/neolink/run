@@ -1,0 +1,30 @@
+#!/usr/bin/with-contenv bashio
+# ==============================================================================
+# Start Neolink with a config built from the app options
+# ==============================================================================
+declare config=/tmp/neolink.toml
+
+if ! bashio::config.has_value 'cameras'; then
+    bashio::exit.nok "Add at least one camera"
+fi
+
+# jq's @json makes valid TOML basic strings (quotes, backslashes and the like escaped)
+jq -r '
+  "bind = \"0.0.0.0\"\nbind_port = 8554\n",
+  (.cameras[] |
+    "[[cameras]]",
+    "name = \(.name | @json)",
+    "username = \(.username | @json)",
+    "password = \(.password | @json)",
+    (if (.address // "") != "" then "address = \(.address | @json)" else empty end),
+    (if (.uid // "") != "" then "uid = \(.uid | @json)" else empty end),
+    "discovery = \"local\"",
+    "")
+' /data/options.json > "${config}"
+chmod 600 "${config}"
+
+bashio::log.info "Cameras: $(jq -r '[.cameras[].name] | join(", ")' /data/options.json)"
+bashio::log.info "Streams at rtsp://<this host>:8554/<camera>/mainStream and /<camera>/subStream"
+
+export RUST_LOG="neolink=$(bashio::config 'log_level'),neolink_core=$(bashio::config 'log_level')"
+exec neolink rtsp --config "${config}"
