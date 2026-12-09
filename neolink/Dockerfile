@@ -37,7 +37,7 @@ RUN \
 COPY rootfs /
 
 LABEL \
-    io.hass.version="${NEOLINK_VERSION}" \
+    io.hass.version="0.6.3-viu.2" \
     io.hass.type="app" \
     io.hass.arch="aarch64" \
     org.opencontainers.image.title="Home Assistant App: Neolink" \

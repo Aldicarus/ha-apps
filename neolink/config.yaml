@@ -1,6 +1,6 @@
 # https://developers.home-assistant.io/docs/apps/configuration
 name: Neolink
-version: "0.6.3-viu.1"
+version: "0.6.3-viu.2"
 slug: neolink
 description: Reolink cameras without RTSP (E1, Argus, Lumus…) as RTSP streams
 url: "https://github.com/Aldicarus/ha-apps/tree/main/neolink"
@@ -11,6 +11,7 @@ startup: services
 boot: auto
 ports:
   8554/tcp: 8554
+watchdog: "tcp://[HOST]:[PORT:8554]"
 ports_description:
   8554/tcp: RTSP server
 options:
