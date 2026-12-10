@@ -4,8 +4,8 @@ FROM ${BUILD_FROM}
 
 # Neolink, built from the Aldicarus/neolink fork by .github/workflows/neolink-binary.yaml
 # on the same Debian release, so the GStreamer libraries match
-ARG NEOLINK_VERSION=0.6.3-viu.1
-ARG NEOLINK_SHA256_AARCH64=8b50e92b05f6a724ee85b8a44744fae0b932042d09b0e942359dbd3f4ab67e94
+ARG NEOLINK_VERSION=0.6.3-viu.3
+ARG NEOLINK_SHA256_AARCH64=062aa251bcc026cf3ea3c8ca026025b13ade72f540f67cac138c21c0ee6821ed
 
 # hadolint ignore=DL3008
 RUN \
@@ -37,7 +37,7 @@ RUN \
 COPY rootfs /
 
 LABEL \
-    io.hass.version="0.6.3-viu.2" \
+    io.hass.version="0.6.3-viu.3" \
     io.hass.type="app" \
     io.hass.arch="aarch64" \
     org.opencontainers.image.title="Home Assistant App: Neolink" \
