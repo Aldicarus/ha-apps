@@ -3,7 +3,7 @@ configuration:
     name: Cameras
     description: >-
       One entry per camera. name: the path of its streams (lowercase, digits, _).
-      address: IP and port of the camera (port 9000), or uid: its Reolink UID.
+      address: IP and port of the camera (port 9000).
       username and password: the camera's own.
   log_level:
     name: Log level

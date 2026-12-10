@@ -10,8 +10,7 @@ protocol and serves each camera as an RTSP stream.
 One entry per camera under `cameras`:
 
 - `name`: the path of its streams (lowercase letters, digits and `_`).
-- `address`: the camera's IP and port, for example `192.168.1.10:9000`. Or, instead,
-  `uid`: its Reolink UID.
+- `address`: the camera's IP and port, for example `192.168.1.10:9000`.
 - `username` and `password`: the camera's own (by default the user is `admin`).
 
 The streams are then at:
@@ -24,6 +23,18 @@ the **Generic Camera** integration (stream source only).
 
 The RTSP server has no authentication: anyone on your network can open the streams.
 Do not forward port 8554 to the internet.
+
+## PTZ
+
+If the MQTT service of Home Assistant is available (the Mosquitto app and the MQTT
+integration), the app listens on these topics, with `<name>` the camera name:
+
+- `neolink/<name>/control/ptz`: `up`, `down`, `left` or `right`, and optionally an
+  amount (32 is one second of movement).
+- `neolink/<name>/control/ptz/preset`: the number of a saved preset.
+- `neolink/<name>/control/ptz/assign`: `<number> <name>` saves the current position.
+
+Each command is answered with `OK` or `FAIL` on `neolink/<name>/status/ptz`.
 
 ## What is different from upstream Neolink
 
@@ -39,6 +50,7 @@ fixes in the [`viu` branch](https://github.com/Aldicarus/neolink/tree/viu) of th
    DESCRIBE made h264parse forget the SPS/PPS and drop every frame until the next
    keyframe).
 
-It is built without push notifications (Google removed the API they used).
+The fork is reduced to the RTSP bridge (over TCP, by IP address) and the PTZ over MQTT;
+all the rest of upstream was removed.
 
 Tested with a Reolink E1, firmware v3.2.0.4858.

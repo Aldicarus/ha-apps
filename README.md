@@ -11,4 +11,4 @@ Or in Home Assistant: **Settings → Apps → App store → ⋮ → Repositories
 
 | App | What it does |
 | --- | --- |
-| [Neolink](neolink) | Serves Reolink cameras that have no RTSP of their own (E1, Argus, Lumus…) as RTSP streams, with [Neolink](https://github.com/Aldicarus/neolink) plus fixes for recent GStreamer. |
+| [Neolink](neolink) | Serves a Reolink camera that has no RTSP of its own (E1…) as an RTSP stream, with its PTZ over MQTT, using a reduced [Neolink](https://github.com/Aldicarus/neolink) fork with fixes for recent GStreamer. |

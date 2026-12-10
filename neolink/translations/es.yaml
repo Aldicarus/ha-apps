@@ -3,7 +3,7 @@ configuration:
     name: Cámaras
     description: >-
       Una entrada por cámara. name: la ruta de sus vídeos (minúsculas, cifras, _).
-      address: IP y puerto de la cámara (el 9000), o uid: su UID de Reolink.
+      address: IP y puerto de la cámara (el 9000).
       username y password: los de la propia cámara.
   log_level:
     name: Nivel de registro

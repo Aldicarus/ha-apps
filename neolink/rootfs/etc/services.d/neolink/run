@@ -16,11 +16,25 @@ jq -r '
     "name = \(.name | @json)",
     "username = \(.username | @json)",
     "password = \(.password | @json)",
-    (if (.address // "") != "" then "address = \(.address | @json)" else empty end),
-    (if (.uid // "") != "" then "uid = \(.uid | @json)" else empty end),
-    "discovery = \"local\"",
+    "address = \(.address | @json)",
     "")
 ' /data/options.json > "${config}"
+
+# The camera's PTZ is driven over MQTT when the MQTT service (Mosquitto) is there
+if bashio::services.available "mqtt"; then
+    jq -rn \
+        --arg host "$(bashio::services mqtt host)" \
+        --argjson port "$(bashio::services mqtt port)" \
+        --arg user "$(bashio::services mqtt username)" \
+        --arg pass "$(bashio::services mqtt password)" '
+      "\n[mqtt]",
+      "broker_addr = \($host | @json)",
+      "port = \($port)",
+      "credentials = [\($user | @json), \($pass | @json)]"' >> "${config}"
+    bashio::log.info "PTZ over MQTT: neolink/<camera>/control/ptz"
+else
+    bashio::log.info "No MQTT service: RTSP only, no PTZ control"
+fi
 chmod 600 "${config}"
 
 bashio::log.info "Cameras: $(jq -r '[.cameras[].name] | join(", ")' /data/options.json)"

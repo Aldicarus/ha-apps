@@ -1,5 +1,5 @@
 # Builds the Neolink binary that the Neolink app downloads, from the Aldicarus/neolink
-# fork (upstream 0.6.3-rc.2 plus the RTSP fixes), natively on an arm64 runner and in the
+# fork (upstream 0.6.3-rc.2 reduced to the RTSP bridge and the PTZ over MQTT, plus the RTSP fixes), natively on an arm64 runner and in the
 # same Debian release as the app's base image, so the GStreamer libraries match.
 #
 # Push a tag named neolink-<version> (for example neolink-0.6.3-viu.1); the fork must
@@ -24,7 +24,7 @@ jobs:
         run: |
           apt-get update
           apt-get install -y --no-install-recommends \
-            ca-certificates curl git build-essential pkg-config libssl-dev \
+            ca-certificates curl git build-essential pkg-config \
             libglib2.0-dev libgstreamer1.0-dev libgstreamer-plugins-base1.0-dev \
             libgstreamer-plugins-bad1.0-dev libgstrtspserver-1.0-dev
           curl -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal
@@ -34,8 +34,7 @@ jobs:
           git clone --depth 1 --branch "v${VERSION}" https://github.com/Aldicarus/neolink.git src
           cd src
           . "$HOME/.cargo/env"
-          # Without pushnoti: Google's push notifications are gone and it needs protoc
-          cargo build --release --no-default-features --features gstreamer
+          cargo build --release
           ./target/release/neolink --version
           cd ..
           NAME="neolink-${VERSION}-trixie-aarch64.tar.gz"
