@@ -10,6 +10,8 @@
   rejected login, a try every 30 minutes and the app keeps running (it used to stop, and the
   watchdog restarted it with the same login straight away); anything else, from 1 s up to a
   minute between tries.
+- This binary was built on a Mac, in a Debian 13 arm64 VM with the same steps as the workflow,
+  because GitHub Actions was not assigning runners that night; see its release notes.
 
 ## 0.6.3-viu.3
 

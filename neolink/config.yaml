@@ -1,6 +1,6 @@
 # https://developers.home-assistant.io/docs/apps/configuration
 name: Neolink
-version: "0.6.3-viu.3"
+version: "0.6.3-viu.4"
 slug: neolink
 description: A Reolink camera without RTSP (E1…) as RTSP, with its PTZ over MQTT
 url: "https://github.com/Aldicarus/ha-apps/tree/main/neolink"
