@@ -10,8 +10,11 @@ protocol and serves each camera as an RTSP stream.
 One entry per camera under `cameras`:
 
 - `name`: the path of its streams (lowercase letters, digits and `_`).
-- `address`: the camera's IP and port, for example `192.168.1.10:9000`.
-- `username` and `password`: the camera's own (by default the user is `admin`).
+- `address`: the camera's IP and port, for example `192.168.1.10:9000`. Reserve that IP for
+  the camera in your router (DHCP reservation): Neolink does not follow it if it changes.
+- `username` and `password`: the camera's own (by default the user is `admin`). If the
+  camera rejects them, the log says so and Neolink tries again only every 30 minutes, so that
+  a wrong password is not sent over and over: fix it in the options (that restarts the app).
 
 The streams are then at:
 

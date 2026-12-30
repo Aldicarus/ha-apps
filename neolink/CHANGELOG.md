@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.6.3-viu.4
+
+- No more `admin`/`123456`: Neolink used to "discover" the camera by logging in with that
+  password before the real login, a failed login on every try, until the camera started closing
+  those connections and Neolink stayed at "Discovery failed". Now one connection per try, with
+  the camera's own username and password only.
+- Reconnection that does not hammer the camera: switched off, a try every 10 s, logged once; a
+  rejected login, a try every 30 minutes and the app keeps running (it used to stop, and the
+  watchdog restarted it with the same login straight away); anything else, from 1 s up to a
+  minute between tries.
+
 ## 0.6.3-viu.3
 
 - Neolink reduced to what this app uses: the RTSP bridge, over TCP, plus the PTZ of the camera.
